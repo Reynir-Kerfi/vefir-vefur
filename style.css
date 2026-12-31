@@ -1,0 +1,172 @@
+@font-face{font-family:Figtree;src:url(letur/figtree-latin-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Figtree;src:url(letur/figtree-latin-ext-wght-normal.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0100-0130,U+0132-0151,U+0154-02BA}
+@font-face{font-family:Bricolage;src:url(letur/bricolage-grotesque-latin-wght-normal.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{--krem:#FFFDF8;--blatt:#1B2B3A;--graent:#1D5C5A;--gult:#F0B23E;--rautt:#B5443A;--sandur:#f3ead6;--skuggi:0 6px 20px rgba(20,40,50,.22);color-scheme:light}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0;height:100%}
+body{font:500 17px/1.45 Figtree,system-ui,sans-serif;color:var(--blatt);background:#2f8c9e;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Bricolage,Figtree,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+a{color:var(--graent)}
+:focus-visible{outline:3px solid var(--blatt);outline-offset:3px;box-shadow:0 0 0 3px var(--krem)}
+h1:focus,h2:focus{outline:none;box-shadow:none}
+.hn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:10px 24px;border-radius:18px;font-weight:700;font-size:17px;text-decoration:none;text-align:center;line-height:1.15;border:2px solid var(--graent)}
+.hn.a{background:var(--graent);color:var(--krem)}
+.hn.b{background:var(--krem);color:var(--graent)}
+.hn.c{background:none;border-color:transparent;color:var(--blatt)}
+@media(hover:hover){.hn.a:hover{background:#174947}.hn.b:hover{background:#e6f0ec}.hn.c:hover{background:var(--sandur)}}
+
+/* Kortið */
+#thorp{position:fixed;inset:0;overflow:hidden}
+#svid{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none}
+#svid.dreg{cursor:grabbing}
+#kort{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
+#kort img{position:absolute;left:-560px;top:-80px;width:2560px;height:1180px;max-width:none;pointer-events:none}
+#kvold{opacity:0;transition:opacity 1.2s}
+.nott #kvold{opacity:1}
+#lif svg{position:absolute;overflow:visible;width:1px;height:1px;pointer-events:none}
+.batur{animation:vagga 5s ease-in-out infinite alternate}
+@keyframes vagga{from{transform:translate(-3px,1px) rotate(-1.6deg)}to{transform:translate(4px,-2px) rotate(1.8deg)}}
+.sky{animation:reka 60s linear infinite alternate;transition:opacity 1.2s}
+@keyframes reka{from{transform:translateX(-70px)}to{transform:translateX(120px)}}
+.nott .sky{opacity:0!important}
+.reykur i{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;opacity:0;animation:reykur 6s ease-out infinite}
+.reykur i:nth-child(2){animation-delay:2s}.reykur i:nth-child(3){animation-delay:4s}
+@keyframes reykur{0%{opacity:0;transform:none}15%{opacity:.42}100%{opacity:0;transform:translate(26px,-62px) scale(2.6)}}
+#madur.gengur .kropp{animation:ganga .34s ease-in-out infinite alternate}
+@keyframes ganga{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
+.nott #madur{filter:brightness(.8)}
+
+#haus,#efst,#siur{position:absolute;z-index:3}
+#haus{left:max(24px,env(safe-area-inset-left));top:22px;padding:14px 22px 15px;border-radius:22px;background:var(--krem);box-shadow:var(--skuggi)}
+#haus h1{font-size:28px}
+#haus p{margin-top:3px;font-size:16px}
+#efst{right:24px;top:22px;display:flex;gap:10px}
+#efst>*{min-height:50px;display:flex;align-items:center;padding:0 20px;border-radius:18px;background:var(--krem);font-size:16px;font-weight:600;box-shadow:var(--skuggi)}
+#efst button{background:var(--blatt);color:var(--krem);font-weight:700}
+.nott #efst button{background:var(--gult);color:var(--blatt)}
+#siur{left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:24px;background:var(--krem);box-shadow:var(--skuggi)}
+#siur button{min-height:46px;padding:0 19px;border-radius:18px;font-size:16px;font-weight:700;white-space:nowrap}
+#siur button[aria-pressed=true]{background:var(--gult)}
+@media(hover:hover){#siur button:not([aria-pressed=true]):hover{background:var(--sandur)}}
+#midar{position:absolute;left:0;top:0;z-index:2;touch-action:none;user-select:none}
+#midar button{touch-action:none;position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:7px 17px 8px;border-radius:18px;background:var(--krem);box-shadow:0 5px 16px rgba(20,40,50,.3);white-space:nowrap;transition:opacity .35s,background-color .25s;will-change:transform}
+#midar b{font:700 17px/1.15 Bricolage,Figtree,sans-serif}
+#midar span{font-size:13.5px;font-weight:600;line-height:1.25;color:var(--graent)}
+#midar .komid b::after{content:"";display:inline-block;width:11px;height:6px;margin:0 0 4px 7px;border:solid var(--graent);border-width:0 0 3px 3px;transform:rotate(-45deg)}
+#midar [aria-current]{background:var(--gult)}#midar [aria-current] span{color:var(--blatt)}
+#midar .dauft{opacity:.32}
+#midar .visir{background:var(--blatt);color:var(--krem)}#midar .visir span{color:#d6e3e2}
+@media(hover:hover){#midar button:hover{opacity:1;z-index:2;background:#fff3d6}#midar .visir:hover{background:#2b4257}}
+#spjald{position:absolute;z-index:4;right:24px;top:92px;width:390px;max-height:calc(100% - 116px);overflow:auto;padding:26px;border-radius:28px;background:var(--krem);box-shadow:0 18px 50px rgba(15,30,45,.38);display:flex;flex-direction:column;gap:14px}
+#spjald h2{font-size:33px}
+#spjald .len{margin-top:5px;font-weight:600;font-size:16px;color:var(--graent)}
+#spjald .um{font-size:18px}
+.flisar{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
+.flisar li{padding:6px 12px;border-radius:12px;background:var(--sandur);font-size:15px;font-weight:600}
+.takkar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.takkar .hn{padding-inline:12px}
+.takkar .heil{grid-column:1/-1}
+
+/* Inni og húsaskrá */
+#inni{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--veggur);animation:inn .45s ease-out}
+@keyframes inn{from{opacity:0;transform:scale(1.03)}}
+.herb{min-height:100%;display:flex;flex-direction:column}
+.efni{flex:1;width:100%;max-width:1280px;margin:auto;padding:34px 40px 56px;display:flex;flex-direction:column;gap:42px}
+.golf{height:86px;flex:none;background:var(--golf);border-top:12px solid color-mix(in srgb,var(--golf) 78%,#000)}
+.ihaus{display:flex;flex-wrap:wrap;gap:20px 32px;justify-content:space-between;align-items:center}
+.ihaus h1{font-size:clamp(34px,5vw,50px)}
+.ihaus p{margin-top:8px;font-size:18px;max-width:34em}
+.ihaus .hnappar{display:flex;flex-wrap:wrap;gap:10px}
+.hopur>header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 18px;margin-bottom:16px}
+.hopur h2{font-size:25px;font-weight:700}
+.hopur header a{font-weight:700;color:inherit;padding:6px 0}
+.dokkt{color:var(--krem)}
+.r{display:grid;gap:20px 18px;list-style:none;margin:0;padding:0}
+.r a{color:inherit;text-decoration:none;font-weight:600}
+.r .t{display:block;line-height:1.22}
+.r .s{display:block;font-size:15px;font-weight:500;line-height:1.3}
+@media(hover:hover){.r a{transition:transform .25s}.r a:hover{transform:translateY(-5px)}.r a:hover .t{text-decoration:underline;text-underline-offset:3px}}
+
+.hals{grid-template-columns:repeat(12,1fr);gap:0;border-left:14px solid var(--krem);border-radius:6px;background:#3a2418;box-shadow:0 12px 24px rgba(70,35,10,.35)}
+.hals a{display:flex;flex-direction:column;justify-content:space-between;gap:20px;height:100%;min-height:172px;padding:12px 7px 13px 10px;border-right:4px solid #d8d2c2;color:var(--krem);font-size:15px;hyphens:manual}
+.hals b{font:800 26px/1 Bricolage,sans-serif;color:var(--gult)}
+.hals a:hover{transform:none!important;background:#54362475}
+.plotur{grid-template-columns:repeat(auto-fill,minmax(136px,1fr));gap:26px 0}
+.plotur li{border-bottom:13px solid #8a5a36;padding:0 8px}
+.plotur a{display:block;aspect-ratio:1;padding:13px;border-radius:6px 6px 2px 2px;background:var(--l);color:var(--f);font-size:17px;font-weight:700;box-shadow:0 5px 10px rgba(40,20,10,.3)}
+.myndir{grid-template-columns:repeat(auto-fill,minmax(180px,220px))}
+.myndir a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;height:100%;min-height:150px;padding:20px 14px;border:9px solid #8a5a36;border-radius:8px;background:var(--krem);color:var(--blatt);text-align:center;box-shadow:0 8px 16px rgba(50,30,10,.22)}
+.myndir .t{font:800 23px/1.05 Bricolage,sans-serif}
+.ferningar,.prjonles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:26px 20px}
+.ferningar a,.prjonles a,.lod a,.gluggar a,.hnyklar a{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.ferningar i{width:100%;max-width:170px;aspect-ratio:1;border-radius:8px;border:9px solid var(--krem);background:var(--c1);display:grid;place-items:center;box-shadow:0 7px 14px rgba(80,30,40,.25)}
+.ferningar i::before{content:"";width:74%;aspect-ratio:1;border:11px solid var(--c2);outline:8px dotted var(--krem);outline-offset:-2px;background:var(--krem);border-radius:6px;background-image:radial-gradient(circle at 50% 50%,var(--gult) 0 16%,transparent 17%),radial-gradient(circle at 50% 26%,var(--c1) 0 17%,transparent 18%),radial-gradient(circle at 50% 74%,var(--c1) 0 17%,transparent 18%),radial-gradient(circle at 26% 50%,var(--c1) 0 17%,transparent 18%),radial-gradient(circle at 74% 50%,var(--c1) 0 17%,transparent 18%)}
+.prjonles{row-gap:34px}
+.prjonles li{position:relative;border-top:3px solid #7a5a40;margin-inline:-10px;padding:0 10px}
+.prjonles li::before{content:"";position:absolute;left:50%;top:-10px;width:9px;height:26px;margin-left:-4px;border-radius:3px;background:var(--gult);z-index:1}
+.prjonles svg{width:100%;max-width:158px;margin-top:4px;border-radius:0 0 10px 10px;filter:drop-shadow(0 6px 8px rgba(40,50,60,.25))}
+.hnyklar{grid-template-columns:repeat(auto-fill,minmax(130px,170px))}
+.hnyklar svg{width:104px}
+.baekur{grid-template-columns:repeat(auto-fill,minmax(180px,230px))}
+.baekur a{display:flex;align-items:center;min-height:86px;padding:16px 20px 16px 34px;border-radius:5px 12px 12px 5px;background:linear-gradient(90deg,rgba(0,0,0,.22) 0 15px,transparent 15px) var(--l);color:var(--f);font-size:18px;font-weight:700;box-shadow:0 7px 14px rgba(40,20,20,.28)}
+.lod{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:28px 18px}
+.lod i{width:118px;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle closest-side,var(--veggur) 0 12%,#8f9a9c 13% 21%,transparent 22% 85%,rgba(0,0,0,.24) 86% 90%,transparent 91%) var(--l);color:var(--f);display:grid;place-items:end center;padding-bottom:22px;font:700 16px/1 Figtree,sans-serif;box-shadow:0 8px 14px rgba(40,20,10,.35)}
+.dynur{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.dynur a{display:flex;flex-direction:column;justify-content:space-between;gap:16px;height:100%;min-height:124px;padding:17px 20px;border-radius:16px;background:linear-gradient(90deg,transparent calc(100% - 26px),rgba(255,255,255,.28) calc(100% - 26px) calc(100% - 20px),transparent calc(100% - 20px)) var(--l);color:var(--f);font-size:18px;font-weight:700;box-shadow:0 8px 14px rgba(30,60,50,.22)}
+.dynur .t{padding-right:18px}
+.gluggar{grid-template-columns:repeat(4,1fr);gap:34px 22px}
+.gluggar svg{width:min(100%,190px);border-radius:50%;border:10px solid var(--gult);background:#5fa9c0}
+.gluggar .t{font-size:20px}
+.moppur{grid-template-columns:repeat(auto-fill,minmax(67px,1fr));gap:30px 0}
+.moppur li{border-bottom:14px solid #7a5a3a;padding:0 3.5px}
+.moppur a{display:flex;align-items:center;justify-content:space-between;flex-direction:column;height:300px;padding:12px 8px 16px;border-radius:7px 7px 2px 2px;background:var(--l);box-shadow:inset -7px 0 0 rgba(0,0,0,.12)}
+.moppur .t{flex:1;width:100%;display:flex;align-items:center;justify-content:center;writing-mode:vertical-rl;transform:rotate(180deg);background:var(--krem);color:var(--blatt);border-radius:5px;font-size:17px;font-weight:700;padding:8px 0;white-space:nowrap}
+.moppur a::after{content:"";width:22px;height:22px;margin-top:14px;border-radius:50%;background:rgba(0,0,0,.28);border:4px solid #d9dfe0}
+.verkfaeri{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));padding:24px;border-radius:22px;background:radial-gradient(circle,rgba(27,43,58,.3) 2px,transparent 2.6px) 0 0/24px 24px #a9c0ca}
+.verkfaeri a{display:flex;flex-direction:column;align-items:center;gap:14px;height:100%;padding:26px 14px 22px;border-radius:18px;background:var(--krem);font-size:19px;font-weight:700;text-align:center;box-shadow:0 7px 14px rgba(20,40,55,.22)}
+.verkfaeri svg{width:78px;height:78px}
+.midar{display:flex;flex-wrap:wrap;gap:9px}
+.midar a{display:flex;align-items:center;min-height:46px;padding:8px 16px;border-radius:14px;background:var(--krem);color:var(--blatt);font-size:16px;box-shadow:0 3px 8px rgba(30,50,50,.14)}
+.meira{margin-top:16px}
+
+.skra{--veggur:#dcebd9;--golf:#7fae62}
+.leit{position:sticky;top:0;z-index:2;margin:-12px -14px;padding:12px 14px;background:var(--veggur)}
+.leit label{display:block;font-weight:700;margin-bottom:8px}
+.leit input{width:100%;height:60px;padding:0 22px;border:2px solid var(--graent);border-radius:20px;background:var(--krem);font-size:19px}
+.leit output{display:block;margin-top:8px;font-weight:600}
+.skhus{display:grid;grid-template-columns:260px 1fr;gap:14px 28px;align-items:start}
+.skhus>a{display:block;color:inherit;text-decoration:none}
+.skhus img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:20px;display:block}
+.skhus h2{font-size:24px;margin-top:10px}
+.skhus>a span{font-weight:600;color:var(--graent)}
+.skhus .midar a{min-height:44px;font-size:15.5px}
+
+@media(max-width:760px),(max-height:560px){
+ #haus{left:12px;top:12px;padding:12px 16px;border-radius:18px}#haus h1{font-size:19px}#haus p{display:none}
+ #efst{right:12px;top:12px;gap:8px}#efst>*{min-height:44px;padding:0 14px;font-size:15px;border-radius:16px}
+ #siur{left:0;right:0;top:66px;bottom:auto;transform:none;background:none;box-shadow:none;padding:2px 12px 12px;overflow-x:auto;scrollbar-width:none;gap:7px}
+ #siur button{min-height:44px;padding:0 16px;background:var(--krem);box-shadow:0 3px 10px rgba(20,40,50,.2);font-size:15px;flex:none}
+ #midar button{padding:6px 13px 7px;border-radius:16px}#midar b{font-size:15.5px}#midar span{font-size:12.5px}
+ #spjald{left:10px;right:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:520px;margin-inline:auto;max-height:52%;padding:19px 18px 16px;gap:11px;border-radius:26px}
+ #spjald h2{font-size:26px}#spjald .um{font-size:16px;line-height:1.4}#spjald .len{margin-top:3px;font-size:15px}
+ .flisar li{font-size:14px;padding:4px 10px;border-radius:10px}
+ .efni{padding:24px 18px 40px;gap:36px}.ihaus .hnappar{width:100%}.ihaus .hn{flex:1;padding-inline:12px}
+ .hopur h2{font-size:22px}
+ .hals{grid-template-columns:1fr;border-left:0;border-top:12px solid var(--krem)}.hals a{flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;min-height:56px;padding:9px 16px;border-right:0;border-bottom:3px solid #d8d2c2;font-size:17px}.hals b{width:32px;font-size:23px}
+ .plotur{grid-template-columns:repeat(3,1fr);gap:22px 0}.plotur li{padding:0 5px}.plotur a{font-size:14.5px;padding:9px;line-height:1.15;overflow-wrap:break-word}
+ .myndir{grid-template-columns:1fr 1fr;gap:14px}.myndir a{padding:14px 8px}
+ .ferningar,.prjonles{grid-template-columns:repeat(2,1fr)}.hnyklar{grid-template-columns:repeat(4,1fr);gap:8px}.hnyklar svg{width:68px}.hnyklar .t{font-size:14.5px}
+ .baekur{grid-template-columns:1fr 1fr;gap:12px}.baekur a{padding:12px 12px 12px 27px;font-size:16px}
+ .lod{grid-template-columns:repeat(2,1fr)}.dynur{grid-template-columns:1fr 1fr;gap:12px}.dynur a{font-size:16px;padding:14px;min-height:110px}
+ .gluggar{grid-template-columns:1fr 1fr}.moppur{grid-template-columns:repeat(5,1fr)}.moppur a{height:270px}
+ .verkfaeri{grid-template-columns:1fr 1fr;padding:14px;gap:12px}.verkfaeri a{font-size:17px;padding:18px 8px}.verkfaeri svg{width:60px;height:60px}
+ .golf{height:54px}
+ .skhus{grid-template-columns:1fr}.skhus img{aspect-ratio:5/2}
+}
+@media(max-width:760px){#teljari .lengra{display:none}}
+@media(max-height:560px) and (min-width:761px){#spjald{left:auto;right:12px;width:340px;top:66px;max-height:none}#siur{right:360px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
