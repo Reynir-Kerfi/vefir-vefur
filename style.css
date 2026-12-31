@@ -170,3 +170,11 @@ h1:focus,h2:focus{outline:none;box-shadow:none}
 @media(max-width:760px){#teljari .lengra{display:none}}
 @media(max-height:560px) and (min-width:761px){#spjald{left:auto;right:12px;width:340px;top:66px;max-height:none}#siur{right:360px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* Millistærðir (spjaldtölvur og litlir gluggar): minni miðar svo þeir skarist ekki */
+@media(min-width:761px) and (min-height:561px) and (max-width:1240px),(min-width:761px) and (min-height:561px) and (max-height:760px){
+ #haus{left:14px;top:12px;padding:10px 16px 11px;border-radius:18px}#haus h1{font-size:20px}#haus p{display:none}
+ #efst{right:14px;top:12px;gap:8px}#efst>*{min-height:44px;padding:0 15px;font-size:15px;border-radius:16px}
+ #siur{bottom:12px;padding:5px}#siur button{min-height:44px;padding:0 15px;font-size:15px}
+ #midar button{min-height:40px;padding:6px 12px;border-radius:14px}#midar .visir{margin-left:-26px}#midar b{font-size:15px}#midar span{display:none}
+ #spjald{right:14px;top:68px;width:350px;max-height:calc(100% - 82px);padding:22px}
+}
