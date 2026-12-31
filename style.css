@@ -178,3 +178,5 @@ h1:focus,h2:focus{outline:none;box-shadow:none}
  #midar button{min-height:40px;padding:6px 12px;border-radius:14px}#midar .visir{margin-left:-26px}#midar b{font-size:15px}#midar span{display:none}
  #spjald{right:14px;top:68px;width:350px;max-height:calc(100% - 82px);padding:22px}
 }
+/* Gítarhálsinn í tveimur röðum þar sem tólf bönd komast ekki fyrir */
+@media(min-width:761px) and (max-width:1180px){.hals{grid-template-columns:repeat(6,1fr)}}
