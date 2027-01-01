@@ -7,7 +7,7 @@ const FL = ['Allt', ...new Set(HUS.map(h => h.flokkur))], TITILL = 'Þorpið á 
 const kyrrt = matchMedia('(prefers-reduced-motion: reduce)'), simi = matchMedia('(max-width:760px)');
 const geyma = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch {} } };
 for (const h of HUS) { h.slod = h.len.split('.')[0]; h.vefur = 'https://' + h.len; h.allar = h.hopar.flatMap(g => g.i); }
-let sia = 'Allt', opid = null, nott = false, heims = new Set((geyma.get('heimsott') || '').split(',').filter(x => HUS.some(h => h.slod === x)));
+let sia = 'Allt', opid = null, nott = false, lokad = false, heims = new Set((geyma.get('heimsott') || '').split(',').filter(x => HUS.some(h => h.slod === x)));
 const listi = () => sia === 'Allt' ? HUS : HUS.filter(h => h.flokkur === sia);
 
 /* ---------- Myndavél ---------- */
@@ -77,7 +77,7 @@ function byggja() {
   const v = document.createElement('button'); v.type = 'button'; v.className = 'visir'; v.innerHTML = '<b>Vegvísirinn</b><span>Finna síðu</span>'; v.onclick = () => fara('skra'); $('midar').append(v); midjar.push({ el: v, x: 720, y: 484 });
   for (const m of midjar) m.el.addEventListener('focus', () => { if (!m.el.matches(':focus-visible')) return; const x = m.x * cam.k + cam.x, y = m.y * cam.k + cam.y; if (x < 70 || x > vw() - 70 || y < 60 || y > vh() - 20) fljuga(horfaA(m.x, m.y, cam.k), 400); });
   $('siur').innerHTML = FL.map(f => `<button type="button">${f}</button>`).join('');
-  [...$('siur').children].forEach((b, i) => { b.onclick = () => { sia = FL[i]; if (opid && !listi().includes(opid)) fara(''); else merkja(); if (!opid) { syna(); if (simi.matches) hopfljug(); } }; });
+  [...$('siur').children].forEach((b, i) => { b.onclick = () => { sia = FL[i]; lokad = lokad && !i; if (opid && !listi().includes(opid)) fara(''); else merkja(); if (!opid) { syna(); if (simi.matches) hopfljug(); } }; });
   $('birta').onclick = () => { nott = !nott; geyma.set('birta', nott ? 'kvold' : 'dagur'); lysa(); };
   setjaMann(720, 575, 1);
 }
@@ -93,7 +93,7 @@ const naesta = h => { const l = listi(); return l[(l.indexOf(h) + 1) % l.length]
 function syna() {
   const s = $('spjald');
   if (!opid) {
-    s.hidden = !simi.matches; if (s.hidden) return;
+    s.hidden = !simi.matches || lokad; if (s.hidden) return;
     const l = listi();
     s.innerHTML = `<div><h2>${sia === 'Allt' ? 'Velkomin í þorpið' : sia}</h2></div><p class="um">${sia === 'Allt' ? 'Hér á hver vefur sitt hús. Dragðu kortið til, eða gakktu hús úr húsi.' : l.map(h => h.nafn).join(' og ') + '.'}</p><div class="takkar"><a class="hn b" href="#skra">Finna síðu</a><a class="hn a" href="#${l[0].slod}">Ganga af stað</a></div>`;
     return;
@@ -171,6 +171,7 @@ function leid() {
   }
   addEventListener('pointerup', e => p.delete(e.pointerId));
   $('midar').addEventListener('click', e => { if (dro && e.detail) { e.stopPropagation(); e.preventDefault(); } dro = false; }, true);
+  for (const d of [s, $('haus')]) d.addEventListener('click', () => { if (d === s && dro) return; lokad = true; opid ? fara('') : syna(); }); // smellt utan við spjaldið: loka því, en ekki eftir drátt
   s.addEventListener('wheel', e => { e.preventDefault(); cancelAnimationFrame(flug); sudda(e.clientX, e.clientY, cam.k * Math.exp(-Math.max(-120, Math.min(120, e.deltaY)) * (e.ctrlKey ? .01 : .0016))); }, { passive: false });
 }
 addEventListener('keydown', e => { if (e.key !== 'Escape') return; const [b, inn] = location.hash.slice(1).split('-'); if (inn) fara(b); else if (b) fara(''); });
