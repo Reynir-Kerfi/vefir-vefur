@@ -183,3 +183,6 @@ addEventListener('resize', () => { // á síma breytist hæðin þegar vafrastik
 
 const kl = new Date().getHours(), v = geyma.get('birta'); nott = v ? v === 'kvold' : kl >= 18 || kl < 7;
 byggja(); lysa(); leid();
+
+/* Vefirnir opnast í nýjum flipa svo þorpið sé alltaf opið */
+addEventListener('click', e => { const a = e.target.closest?.('a[href]'); if (a && /^https?:$/.test(a.protocol) && a.host !== location.host) { a.target = '_blank'; a.rel = 'noopener'; } }, true);
