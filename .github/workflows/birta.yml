@@ -24,7 +24,7 @@ jobs:
         with:
           node-version: 22
       - run: node test.js
-      - run: mkdir dist && cp -r index.html *.css app.js gogn.js lif.js innvidir.js favicon.svg apple-touch-icon.png myndir letur dist/
+      - run: mkdir dist && cp -r index.html *.css app.js gogn.js stadir.js innvidir.js favicon.svg apple-touch-icon.png myndir letur dist/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist

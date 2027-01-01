@@ -20,56 +20,73 @@ h1:focus,h2:focus{outline:none;box-shadow:none}
 @media(hover:hover){.hn.a:hover{background:#174947}.hn.b:hover{background:#e6f0ec}.hn.c:hover{background:var(--sandur)}}
 
 /* Kortið */
-#thorp{position:fixed;inset:0;overflow:hidden}
+#thorp{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#a9cbd6,#f0d2bd 24%,#3aa9b4 40%,#1c8ba0)}
+.nott #thorp{background:linear-gradient(#0b1738,#1c6a7c 24%,#0e3f5c 40%,#0b2c4a)}
 #svid{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none}
 #svid.dreg{cursor:grabbing}
-#kort{position:absolute;left:0;top:0;width:0;height:0;transform-origin:0 0}
-#kort img{position:absolute;left:-560px;top:-80px;width:2560px;height:1180px;max-width:none;pointer-events:none}
-#kvold{opacity:0;transition:opacity 1.2s}
-.nott #kvold{opacity:1}
-#lif svg{position:absolute;overflow:visible;width:1px;height:1px;pointer-events:none}
-.batur{animation:vagga 5s ease-in-out infinite alternate}
-@keyframes vagga{from{transform:translate(-3px,1px) rotate(-1.6deg)}to{transform:translate(4px,-2px) rotate(1.8deg)}}
-.sky{animation:reka 60s linear infinite alternate;transition:opacity 1.2s}
-@keyframes reka{from{transform:translateX(-70px)}to{transform:translateX(120px)}}
-.nott .sky{opacity:0!important}
-.reykur i{position:absolute;width:13px;height:13px;border-radius:50%;background:#fff;opacity:0;animation:reykur 6s ease-out infinite}
-.reykur i:nth-child(2){animation-delay:2s}.reykur i:nth-child(3){animation-delay:4s}
-@keyframes reykur{0%{opacity:0;transform:none}15%{opacity:.42}100%{opacity:0;transform:translate(26px,-62px) scale(2.6)}}
-#madur.gengur .kropp{animation:ganga .34s ease-in-out infinite alternate}
-@keyframes ganga{from{transform:translateY(0) rotate(-3deg)}to{transform:translateY(-3px) rotate(3deg)}}
-.nott #madur{filter:brightness(.8)}
+#kort{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+#kort img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kvold{opacity:0;transition:opacity 1.2s}.nott .kvold{opacity:1}
+.batur .dagur,.madur .dagur,.sky{transition:opacity 1.2s}.nott :is(.batur,.madur) .dagur,.nott .sky{opacity:0}
+#himinn,#ljosin{position:absolute;left:0;top:0;width:100%;pointer-events:none;overflow:hidden;-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat}
+#ljosin{mix-blend-mode:screen;display:none}.nott #ljosin{display:block}
+#himinn .sky{animation:reka 90s ease-in-out infinite alternate}
+@keyframes reka{from{transform:translateX(-5%)}to{transform:translateX(5%)}}
+#ljosin .kvold{animation:dansa 16s ease-in-out infinite alternate;opacity:.5}
+@keyframes dansa{0%{transform:translateX(-4%) scaleX(1.1);opacity:.05}35%{opacity:.6}70%{opacity:.15}100%{transform:translateX(4%) scaleX(1.1) scaleY(1.06);opacity:.55}}
+.batur{position:absolute;transform-origin:50% 85%;animation:vagga 5s ease-in-out infinite alternate}
+@keyframes vagga{from{transform:translateY(1.5px) rotate(-1deg)}to{transform:translateY(-2px) rotate(1deg)}}
+.batur.jadar{animation-name:lyfta}@keyframes lyfta{from{transform:translateY(1.5px)}to{transform:translateY(-2px)}}
+.reykur i{position:absolute;width:17px;height:17px;margin:-14px 0 0 -8px;border-radius:50%;background:radial-gradient(#fff 20%,#fff0 72%);opacity:0;animation:reykur 7s linear infinite var(--d)}
+.reykur{position:absolute}.reykur i:nth-child(2){animation-delay:calc(var(--d) - 1.75s)}.reykur i:nth-child(3){animation-delay:calc(var(--d) - 3.5s)}.reykur i:nth-child(4){animation-delay:calc(var(--d) - 5.25s)}
+@keyframes reykur{0%{opacity:0;transform:none}14%{opacity:.6}100%{opacity:0;transform:translate(38px,-84px) scale(4)}}
+.nott .reykur{opacity:.4}
+.madur{position:absolute;left:0;top:0;transform-origin:0 0}
+.madur:not(.upp) .aftur,.madur.upp .fram{visibility:hidden}
+
+#naer{position:absolute;inset:0 0 auto;z-index:1;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s;cursor:pointer}
+#naer.synd{opacity:1;visibility:visible;transition:opacity .7s}
+#naer img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--x) 45%;opacity:0;transform:scale(1.07);transition:opacity .7s,transform 7s cubic-bezier(.16,.7,.3,1)}
+#naer img.inn{opacity:1;transform:none}
 
 #haus,#efst,#siur{position:absolute;z-index:3}
-#haus{left:max(24px,env(safe-area-inset-left));top:22px;padding:14px 22px 15px;border-radius:22px;background:var(--krem);box-shadow:var(--skuggi)}
-#haus h1{font-size:28px}
-#haus p{margin-top:3px;font-size:16px}
-#efst{right:24px;top:22px;display:flex;gap:10px}
-#efst>*{min-height:50px;display:flex;align-items:center;padding:0 20px;border-radius:18px;background:var(--krem);font-size:16px;font-weight:600;box-shadow:var(--skuggi)}
-#efst button{background:var(--blatt);color:var(--krem);font-weight:700}
-.nott #efst button{background:var(--gult);color:var(--blatt)}
-#siur{left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:24px;background:var(--krem);box-shadow:var(--skuggi)}
-#siur button{min-height:46px;padding:0 19px;border-radius:18px;font-size:16px;font-weight:700;white-space:nowrap}
+#haus{left:max(32px,env(safe-area-inset-left));top:26px;text-shadow:0 1px 16px rgba(255,253,248,.8);transition:opacity .4s;pointer-events:none}
+#haus h1{font-size:35px;letter-spacing:-.02em;line-height:1}
+#haus p{margin-top:7px;font-size:17px;font-weight:600}
+.nott #haus{color:var(--krem);text-shadow:0 2px 14px rgba(5,15,40,.75)}
+.opid #haus{opacity:0}
+#efst{right:28px;top:24px;display:flex;gap:10px}
+#efst>*{height:50px;display:flex;align-items:center;border-radius:25px;background:var(--krem);box-shadow:0 8px 28px rgba(10,25,40,.24);transition:background-color .6s,color .6s}
+#teljari{padding:0 19px;font-size:16px;font-weight:700}
+#birta{position:relative;width:94px;padding:5px;justify-content:space-between}
+#birta svg{width:40px;height:40px;padding:9px;z-index:1}
+#birta::before{content:"";position:absolute;left:5px;top:5px;width:40px;height:40px;border-radius:50%;background:var(--gult);transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+.nott #efst>*{background:var(--blatt);color:var(--krem)}.nott #birta::before{transform:translateX(44px)}.nott #birta svg:last-child{color:var(--blatt)}
+#siur{left:50%;bottom:24px;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:30px;background:var(--krem);box-shadow:0 10px 34px rgba(10,25,40,.28);transition:opacity .35s}
+#siur button{min-height:48px;padding:0 20px;border-radius:24px;font-size:16.5px;font-weight:700;white-space:nowrap}
 #siur button[aria-pressed=true]{background:var(--gult)}
 @media(hover:hover){#siur button:not([aria-pressed=true]):hover{background:var(--sandur)}}
 #midar{position:absolute;left:0;top:0;z-index:2;touch-action:none;user-select:none}
-#midar button{touch-action:none;position:absolute;left:0;top:0;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:7px 17px 8px;border-radius:18px;background:var(--krem);box-shadow:0 5px 16px rgba(20,40,50,.3);white-space:nowrap;transition:opacity .35s,background-color .25s;will-change:transform}
-#midar b{font:700 17px/1.15 Bricolage,Figtree,sans-serif}
-#midar span{font-size:13.5px;font-weight:600;line-height:1.25;color:var(--graent)}
-#midar .komid b::after{content:"";display:inline-block;width:11px;height:6px;margin:0 0 4px 7px;border:solid var(--graent);border-width:0 0 3px 3px;transform:rotate(-45deg)}
-#midar [aria-current]{background:var(--gult)}#midar [aria-current] span{color:var(--blatt)}
+#midar button{--b:var(--krem);touch-action:none;position:absolute;left:0;top:0;min-height:44px;padding:0 0 7px;display:flex;align-items:flex-end;filter:drop-shadow(0 5px 10px rgba(10,25,40,.3));white-space:nowrap;transition:opacity .35s;will-change:transform;border-radius:22px}
+#midar button::after{content:"";position:absolute;left:50%;bottom:1px;width:14px;height:7px;margin-left:-7px;background:var(--b);clip-path:polygon(0 0,100% 0,50% 100%)}
+#midar b{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 15px 0 12px;border-radius:19px;background:var(--b);font:700 16.5px/1 Bricolage,Figtree,sans-serif;transition:background-color .25s}
+#midar b::before{content:"";width:13px;height:13px;border-radius:50%;background:var(--c,var(--gult))}
+#midar .komid b::after{content:"";width:11px;height:6px;margin:-4px 1px 0 1px;border:solid var(--graent);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 #midar .dauft{opacity:.32}
-#midar .visir{background:var(--blatt);color:var(--krem)}#midar .visir span{color:#d6e3e2}
-@media(hover:hover){#midar button:hover{opacity:1;z-index:2;background:#fff3d6}#midar .visir:hover{background:#2b4257}}
-#spjald{position:absolute;z-index:4;right:24px;top:92px;width:390px;max-height:calc(100% - 116px);overflow:auto;padding:26px;border-radius:28px;background:var(--krem);box-shadow:0 18px 50px rgba(15,30,45,.38);display:flex;flex-direction:column;gap:14px}
-#spjald h2{font-size:33px}
-#spjald .len{margin-top:5px;font-weight:600;font-size:16px;color:var(--graent)}
-#spjald .um{font-size:18px}
+#midar .visir{--b:var(--blatt);color:var(--krem)}
+#midar .undir{opacity:0;pointer-events:none}
+@media(hover:hover){#midar button:hover{opacity:1;z-index:2;--b:#fff0c9}#midar .visir:hover{--b:#2b4257}}
+.opid #midar{visibility:hidden}.opid #siur{opacity:0;visibility:hidden}
+#spjald{position:absolute;z-index:4;right:40px;top:50%;transform:translateY(-50%);width:410px;max-height:calc(100% - 180px);overflow:auto;padding:32px;border-radius:34px;background:var(--krem);box-shadow:0 18px 50px rgba(15,30,45,.38);display:flex;flex-direction:column;gap:17px;animation:upp .6s cubic-bezier(.2,.9,.3,1)}
+@keyframes upp{from{opacity:0;translate:0 24px}}
+#spjald h2{font-size:40px;letter-spacing:-.02em;padding-right:40px}
+#spjald .len{margin-top:7px;font-weight:700;font-size:17px;color:var(--graent)}
+#spjald .um{font-size:18.5px}
+.loka{position:absolute;right:20px;top:20px;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--sandur);color:var(--blatt)}
 .flisar{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}
-.flisar li{padding:6px 12px;border-radius:12px;background:var(--sandur);font-size:15px;font-weight:600}
-.takkar{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.flisar li{padding:7px 13px;border-radius:13px;background:var(--sandur);font-size:15px;font-weight:600}
+.takkar{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
 .takkar .hn{padding-inline:12px}
-.takkar .heil{grid-column:1/-1}
 
 /* Inni og húsaskrá */
 #inni{position:fixed;inset:0;z-index:10;overflow:auto;background:var(--veggur);animation:inn .45s ease-out}
@@ -146,14 +163,6 @@ h1:focus,h2:focus{outline:none;box-shadow:none}
 .skhus .midar a{min-height:44px;font-size:15.5px}
 
 @media(max-width:760px),(max-height:560px){
- #haus{left:12px;top:12px;padding:12px 16px;border-radius:18px}#haus h1{font-size:19px}#haus p{display:none}
- #efst{right:12px;top:12px;gap:8px}#efst>*{min-height:44px;padding:0 14px;font-size:15px;border-radius:16px}
- #siur{left:0;right:0;top:66px;bottom:auto;transform:none;background:none;box-shadow:none;padding:2px 12px 12px;overflow-x:auto;scrollbar-width:none;gap:7px}
- #siur button{min-height:44px;padding:0 16px;background:var(--krem);box-shadow:0 3px 10px rgba(20,40,50,.2);font-size:15px;flex:none}
- #midar button{padding:6px 13px 7px;border-radius:16px}#midar b{font-size:15.5px}#midar span{font-size:12.5px}
- #spjald{left:10px;right:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:auto;max-width:520px;margin-inline:auto;max-height:52%;padding:19px 18px 16px;gap:11px;border-radius:26px}
- #spjald h2{font-size:26px}#spjald .um{font-size:16px;line-height:1.4}#spjald .len{margin-top:3px;font-size:15px}
- .flisar li{font-size:14px;padding:4px 10px;border-radius:10px}
  .efni{padding:24px 18px 40px;gap:36px}.ihaus .hnappar{width:100%}.ihaus .hn{flex:1;padding-inline:12px}
  .hopur h2{font-size:22px}
  .hals{grid-template-columns:1fr;border-left:0;border-top:12px solid var(--krem)}.hals a{flex-direction:row;justify-content:flex-start;align-items:center;gap:16px;min-height:56px;padding:9px 16px;border-right:0;border-bottom:3px solid #d8d2c2;font-size:17px}.hals b{width:32px;font-size:23px}
@@ -167,27 +176,29 @@ h1:focus,h2:focus{outline:none;box-shadow:none}
  .golf{height:54px}
  .skhus{grid-template-columns:1fr}.skhus img{aspect-ratio:5/2}
 }
-@media(max-width:760px){#teljari .lengra{display:none}}
-@media(max-height:560px) and (min-width:761px){#spjald{left:auto;right:12px;width:340px;top:66px;max-height:none}#siur{right:360px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* Millistærðir (spjaldtölvur og litlir gluggar): minni miðar svo þeir skarist ekki */
-@media(min-width:761px) and (min-height:561px) and (max-width:1240px),(min-width:761px) and (min-height:561px) and (max-height:760px){
- #haus{left:14px;top:12px;padding:10px 16px 11px;border-radius:18px}#haus h1{font-size:20px}#haus p{display:none}
- #efst{right:14px;top:12px;gap:8px}#efst>*{min-height:44px;padding:0 15px;font-size:15px;border-radius:16px}
- #siur{bottom:12px;padding:5px}#siur button{min-height:44px;padding:0 15px;font-size:15px}
- #midar button{min-height:40px;padding:6px 12px;border-radius:14px}#midar .visir{margin-left:-26px}#midar b{font-size:15px}#midar span{display:none}
- #spjald{right:14px;top:68px;width:350px;max-height:calc(100% - 82px);padding:22px}
-}
 /* Gítarhálsinn í tveimur röðum þar sem tólf bönd komast ekki fyrir */
 @media(min-width:761px) and (max-width:1180px){.hals{grid-template-columns:repeat(6,1fr)}}
-/* Sími: aðeins ein röð efst, síurnar neðst þar sem þumallinn nær, og stuttir miðar */
+/* Litlir gluggar og spjaldtölvur */
+@media(max-width:1180px),(max-height:740px){#haus{top:22px}#haus h1{font-size:27px}#haus p{font-size:15.5px;margin-top:5px}#efst{top:18px;right:20px}#midar b{font-size:14.5px;min-height:34px;padding:0 12px 0 9px;gap:6px}#midar b::before{width:11px;height:11px}#siur{bottom:14px}#siur button{min-height:44px;padding:0 16px;font-size:15.5px}#spjald{width:360px;right:24px;padding:25px;gap:13px;max-height:calc(100% - 100px);top:calc(50% + 32px)}#spjald h2{font-size:32px}#spjald .um{font-size:17px}}
+/* Sími */
 @media(max-width:760px){
- #midar button{min-height:44px;padding:6px 13px}#midar span{display:none}#midar .visir{margin-left:-22px}
- #siur{top:auto;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:520px;margin-inline:auto;padding:5px;gap:2px;border-radius:20px;overflow:visible;background:var(--krem);box-shadow:var(--skuggi)}
- #siur button{flex:1 1 auto;padding:0 4px;border-radius:15px;background:none;box-shadow:none;font-size:clamp(13px,3.6vw,15px)}
- #midar .undir{opacity:0;pointer-events:none}
- .opid #siur{visibility:hidden}
- #thorp:not(.opid) #spjald{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px)}
+ #haus{left:20px;top:max(18px,env(safe-area-inset-top))}#haus h1{font-size:23px}
+ #efst{right:14px;top:max(14px,env(safe-area-inset-top));gap:8px}#efst>*{height:46px}#teljari{padding:0 14px;font-size:15px}#teljari .lengra{display:none}
+ #birta{width:86px}#birta svg{width:36px;height:36px;padding:8px}#birta::before{width:36px;height:36px}.nott #birta::before{transform:translateX(40px)}
+ #siur{left:10px;right:10px;transform:none;bottom:max(10px,env(safe-area-inset-bottom));max-width:520px;margin-inline:auto;padding:5px;gap:2px;border-radius:26px}
+ #siur button{flex:1 1 auto;min-height:46px;padding:0 4px;border-radius:21px;font-size:clamp(12.5px,3.6vw,15px)}
+ #spjald{left:10px;right:10px;top:auto;bottom:max(10px,env(safe-area-inset-bottom));width:auto;transform:none;max-width:520px;margin-inline:auto;max-height:56%;padding:22px 20px 18px;gap:11px;border-radius:30px}
+ #spjald h2{font-size:29px}#spjald .um{font-size:16px;line-height:1.4}#spjald .len{margin-top:4px;font-size:15px}.loka{right:14px;top:14px;width:44px;height:44px}
+ .flisar li{font-size:14px;padding:4px 10px;border-radius:10px}
+ #thorp:not(.opid) #spjald{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 66px)}
 }
-@media(max-width:380px){#haus{padding:12px 13px}#haus h1{font-size:17px}#efst{gap:6px}#efst>*{padding:0 11px;font-size:14px}}
-@media(max-width:345px){#haus h1{font-size:15.5px}#siur{left:6px;right:6px;gap:0}#siur button{font-size:12px;padding:0 2px}}
+@media(max-width:760px),(max-height:480px){#midar b{font-size:13px;min-height:30px;padding:0 9px 0 7px;gap:5px}#midar b::before{width:9px;height:9px}#teljari .lengra{display:none}}
+@media(max-width:380px){#midar b{font-size:12px;min-height:27px;padding:0 7px 0 6px;gap:4px}#haus{left:14px}#haus h1{font-size:19px}#haus p{font-size:14px}#teljari{padding:0 11px;font-size:14px}#siur{left:6px;right:6px;gap:0}#siur button{padding:0 2px}}
+@media(max-width:340px){#haus p{display:none}#haus h1{font-size:16px}#teljari{padding:0 8px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Stofan: þrívíddarmynd af húsinu að innan, efnið tekur við fyrir neðan */
+.stofa{height:min(66vh,47.8vw);min-height:300px;flex:none;background:var(--golf) 50% 62%/cover;-webkit-mask:linear-gradient(#000 72%,#0000);mask:linear-gradient(#000 72%,#0000)}
+.stofa+.efni{margin-top:max(-110px,-11vh);position:relative}
+.stofa+.efni .ihaus{padding:26px 30px;border-radius:30px;background:var(--krem);color:var(--blatt);box-shadow:0 14px 40px rgba(15,30,45,.28)}
+@media(max-width:760px){.stofa{height:46vh}.stofa+.efni{margin-top:-64px;padding-top:0}.stofa+.efni .ihaus{padding:20px;border-radius:26px}}
