@@ -180,3 +180,14 @@ h1:focus,h2:focus{outline:none;box-shadow:none}
 }
 /* Gítarhálsinn í tveimur röðum þar sem tólf bönd komast ekki fyrir */
 @media(min-width:761px) and (max-width:1180px){.hals{grid-template-columns:repeat(6,1fr)}}
+/* Sími: aðeins ein röð efst, síurnar neðst þar sem þumallinn nær, og stuttir miðar */
+@media(max-width:760px){
+ #midar button{min-height:44px;padding:6px 13px}#midar span{display:none}#midar .visir{margin-left:-22px}
+ #siur{top:auto;left:10px;right:10px;bottom:max(10px,env(safe-area-inset-bottom));max-width:520px;margin-inline:auto;padding:5px;gap:2px;border-radius:20px;overflow:visible;background:var(--krem);box-shadow:var(--skuggi)}
+ #siur button{flex:1 1 auto;padding:0 4px;border-radius:15px;background:none;box-shadow:none;font-size:clamp(13px,3.6vw,15px)}
+ #midar .undir{opacity:0;pointer-events:none}
+ .opid #siur{visibility:hidden}
+ #thorp:not(.opid) #spjald{bottom:calc(max(10px,env(safe-area-inset-bottom)) + 62px)}
+}
+@media(max-width:380px){#haus{padding:12px 13px}#haus h1{font-size:17px}#efst{gap:6px}#efst>*{padding:0 11px;font-size:14px}}
+@media(max-width:345px){#haus h1{font-size:15.5px}#siur{left:6px;right:6px;gap:0}#siur button{font-size:12px;padding:0 2px}}

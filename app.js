@@ -13,12 +13,15 @@ const listi = () => sia === 'Allt' ? HUS : HUS.filter(h => h.flokkur === sia);
 /* ---------- Myndavél ---------- */
 const X0 = -560, Y0 = -80, B = 2560, H = 1180, cam = { x: 0, y: 0, k: 1 };
 const vw = () => $('svid').clientWidth, vh = () => $('svid').clientHeight, kmin = () => Math.max(vw() / B, vh() / H);
-const kKort = () => simi.matches ? Math.max(kmin(), Math.min(1, vh() / 940)) : Math.max(kmin(), Math.min(vw() / 1420, vh() / 885));
+const kKort = () => simi.matches ? Math.max(kmin(), Math.min(1, Math.max(.71, vh() / 940))) : Math.max(kmin(), Math.min(vw() / 1420, vh() / 885));
 const halda = c => { c.k = Math.max(kmin(), Math.min(3.2, c.k)); c.x = Math.min(-X0 * c.k, Math.max(vw() - (X0 + B) * c.k, c.x)); c.y = Math.min(-Y0 * c.k, Math.max(vh() - (Y0 + H) * c.k, c.y)); return c; };
 const midjar = [];
 function mala() {
   $('kort').style.transform = `translate(${cam.x}px,${cam.y}px) scale(${cam.k})`;
-  for (const m of midjar) m.el.style.transform = `translate(${(m.x * cam.k + cam.x).toFixed(1)}px,${(m.y * cam.k + cam.y).toFixed(1)}px) translate(-50%,-100%)`;
+  for (const m of midjar) {
+    const y = m.y * cam.k + cam.y; m.el.style.transform = `translate(${(m.x * cam.k + cam.x).toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`;
+    m.el.classList.toggle('undir', simi.matches && y < 100); // rennur undir efstu röðina á síma
+  }
 }
 let flug = 0;
 function fljuga(til, ms = 1100) {
@@ -30,11 +33,12 @@ function fljuga(til, ms = 1100) {
 }
 function reitur() { // sá hluti skjásins sem spjaldið hylur ekki
   const s = $('spjald'), W = vw(), V = vh();
+  if (simi.matches) return { x: W / 2, y: (64 + V - (s.hidden ? 0 : s.offsetHeight) - (opid ? 0 : 68)) / 2 }; // titill efst, síur neðst
   if (s.hidden) return { x: W / 2, y: V / 2 };
-  return simi.matches ? { x: W / 2, y: (110 + V - s.offsetHeight) / 2 } : { x: (W - s.offsetWidth - 24) / 2, y: V / 2 + 20 };
+  return { x: (W - s.offsetWidth - 24) / 2, y: V / 2 + 20 };
 }
 const horfaA = (x, y, k) => { const r = reitur(); return { x: r.x - x * k, y: r.y - y * k, k }; };
-const yfirlit = ms => { const k = kKort(); fljuga(simi.matches ? horfaA(700, 470, k) : { x: vw() / 2 - 720 * k, y: vh() / 2 - 438 * k, k }, ms); };
+const yfirlit = ms => { const k = kKort(); fljuga(simi.matches ? { x: vw() / 2 - 700 * k, y: -Y0 * k, k } : { x: vw() / 2 - 720 * k, y: vh() / 2 - 438 * k, k }, ms); };
 const aHus = (h, ms) => fljuga(horfaA(simi.matches ? (h.x + h.px) / 2 : h.x, h.y, kKort() * (simi.matches ? 1.25 : 1.4)), ms);
 
 const hopfljug = () => { // á síma: sýna öll húsin sem sían skilar
@@ -91,7 +95,7 @@ const STUTT = { hals: 'Námsleið', plotur: 'Lög', ferningar: 'Verkefni', prjon
 const flisar = h => h.hopar.flatMap(g => g.g === 'midar' ? [`${h.id === 'afl' ? 'Æfingar' : 'Stöður'} (${g.i.length})`] : STUTT[g.g] ? [`${STUTT[g.g]} (${g.i.length})`] : g.i.map(x => x.t));
 const naesta = h => { const l = listi(); return l[(l.indexOf(h) + 1) % l.length]; };
 function syna() {
-  const s = $('spjald');
+  const s = $('spjald'); $('thorp').classList.toggle('opid', !!opid);
   if (!opid) {
     s.hidden = !simi.matches || lokad; if (s.hidden) return;
     const l = listi();
